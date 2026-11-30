@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yanoshi Cargo – Kirim barang dari Jepang ke Indonesia</title>
+<meta name="description" content="Kargo Jepang–Indonesia untuk WNI. Ambil voucher 1000 yen sekarang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#6cc29a;--green-2:#a9e3c6;--green-deep:#1f7a56;--ink:#16302a;--muted:#52695f;
+--glass:rgba(255,255,255,.58);--edge:rgba(255,255,255,.85);--line:rgba(108,194,154,.35);
+--shadow:0 8px 28px rgba(31,122,86,.12);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#f4faf7;line-height:1.6;font-size:16px;overflow-x:hidden}
+body.lock{overflow:hidden}
+.page{max-width:480px;margin:0 auto;position:relative;min-height:100vh;padding-bottom:calc(92px + var(--safe-b));background:#fff;overflow:hidden}
+.blobs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:260px;height:260px;background:var(--green-2);top:40px;right:-90px}
+.b2{width:220px;height:220px;background:var(--green);top:760px;left:-100px;animation-delay:-6s;opacity:.32}
+.b3{width:280px;height:280px;background:var(--green-2);top:1500px;right:-120px;animation-delay:-3s}
+.b4{width:240px;height:240px;background:var(--green);top:2300px;left:-110px;animation-delay:-9s;opacity:.28}
+.b5{width:280px;height:280px;background:var(--green-2);top:3000px;right:-110px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(30px,60px) scale(1.12)}}
+.page>*:not(.blobs){position:relative;z-index:1}
+section{padding:42px 20px}
+h1{font-size:2.05rem;line-height:1.16;font-weight:800;letter-spacing:-.025em}
+h2{font-size:1.5rem;line-height:1.25;font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:1rem;font-weight:700;line-height:1.35}
+p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--green-deep);outline-offset:3px;border-radius:10px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.8)}}
+
+/* nav + logo */
+.top{position:sticky;top:0;z-index:30!important;margin:calc(10px + env(safe-area-inset-top,0px)) 14px 0;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-radius:99px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.02rem;letter-spacing:-.01em}
+.brand b{font-weight:800}.brand span.c{font-weight:500;color:var(--green-deep)}
+.logo{width:32px;height:32px;flex:none}
+.pill{font:inherit;border:0;cursor:pointer;font-size:.8rem;font-weight:700;color:#fff;background:var(--green-deep);padding:9px 14px;border-radius:99px;min-height:38px}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:16px;background:linear-gradient(135deg,#2a9a6e,var(--green-deep));color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 10px 22px rgba(31,122,86,.28);transition:transform .15s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn.ghost{background:rgba(255,255,255,.75);color:var(--green-deep);box-shadow:none;border:1.5px solid var(--line);min-height:46px;font-size:.9rem}
+.btn.ghost::after{display:none}
+.note{font-size:.8rem;text-align:center;margin-top:10px}
+.cta-wrap{margin-top:24px}
+
+/* hero */
+.hero{padding-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--green-deep);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(108,194,154,.7)}100%{box-shadow:0 0 0 10px rgba(108,194,154,0)}}
+.lead{margin-top:14px}
+.trust{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.trust span{font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:99px}
+
+/* VOUCHER */
+.vcw{filter:drop-shadow(0 16px 22px rgba(31,122,86,.28));transition:transform .12s;margin-top:26px}
+.vc{position:relative;color:#fff;border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#14593f 0%,#1f7a56 40%,#4fb58a 100%);
+-webkit-mask:radial-gradient(circle 12px at 0 var(--cut,58%),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--cut,58%),#0000 97%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 12px at 0 var(--cut,58%),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--cut,58%),#0000 97%,#000) right/51% 100% no-repeat}
+.vc::before{content:"";position:absolute;inset:0;opacity:.13;background:
+radial-gradient(circle at 50% 100%,transparent 0 9px,#fff 9px 10px,transparent 10px 17px,#fff 17px 18px,transparent 18px 25px,#fff 25px 26px,transparent 26px) 0 0/52px 26px}
+.vc::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.vc>*{position:relative;z-index:1}
+.vc-top{padding:18px 20px 22px}
+.vc-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.92rem}
+.vc-brand .logo{width:28px;height:28px}
+.vc-brand em{font-style:normal;font-weight:500;opacity:.85}
+.vc-amt{margin-top:16px;font-size:3.1rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.vc-amt small{font-size:1rem;font-weight:600;margin-left:6px;letter-spacing:0;opacity:.9}
+.vc-sub{margin-top:6px;font-size:.86rem;color:rgba(255,255,255,.9)}
+.vc-tear{border-top:2px dashed rgba(255,255,255,.45);margin:0 14px}
+.vc-stub{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 18px}
+.vc-code span{display:block;font-size:.72rem;opacity:.85}
+.vc-code strong{display:block;font-size:1.12rem;font-weight:800;letter-spacing:.06em;margin-top:2px;word-break:break-all}
+.vc-name{font-size:.8rem;opacity:.9;margin-top:6px}
+.qr{flex:none;width:96px;height:96px;background:#fff;border-radius:12px;padding:7px;display:grid;place-items:center;color:var(--green-deep);font-size:.68rem;font-weight:700;text-align:center;line-height:1.25}
+.qr svg{width:100%;height:100%;display:block}
+
+/* masalah */
+.picks{display:grid;gap:12px;margin-top:20px}
+.pick{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:16px;display:block}
+.pick .row{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:42px;height:42px;border-radius:13px;background:rgba(108,194,154,.22);display:grid;place-items:center;font-size:1.25rem}
+.pick p{font-size:.88rem;margin-top:2px}
+.chev{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--green-deep);white-space:nowrap}
+.fix{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.fix>span{overflow:hidden;display:block}
+.fix p{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(108,194,154,.2);color:var(--ink);font-size:.88rem;border-left:3px solid var(--green-deep)}
+.pick[aria-expanded="true"] .fix{grid-template-rows:1fr}
+.pick[aria-expanded="true"] .chev{opacity:0}
+.bridge{text-align:center;padding:26px 24px;margin:0 20px}
+.bridge .ln{width:2px;height:36px;margin:0 auto 12px;background:linear-gradient(transparent,var(--green))}
+.bridge q{display:block;quotes:none;font-size:1.28rem;font-weight:800;line-height:1.35}
+.bridge p{margin-top:8px;font-size:.94rem}
+
+/* steps */
+.steps{list-style:none;margin-top:22px;position:relative}
+.rail{position:absolute;left:19px;top:20px;bottom:20px;width:3px;background:rgba(108,194,154,.25);border-radius:3px}
+.rail b{display:block;width:100%;height:0;background:linear-gradient(var(--green-2),var(--green-deep));border-radius:3px}
+.steps li{position:relative;padding:0 0 22px 56px}
+.steps li:last-child{padding-bottom:0}
+.n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;border:2px solid var(--green);color:var(--green-deep);transition:.3s}
+.steps li.on .n{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.steps p{font-size:.9rem;margin-top:2px}
+.builder{padding:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font:inherit;font-size:.86rem;font-weight:600;padding:10px 14px;border-radius:99px;cursor:pointer;border:1.5px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink);transition:.2s;min-height:44px}
+.tag[aria-pressed="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.summary{margin-top:16px;font-size:.88rem;padding:12px 14px;border-radius:12px;background:rgba(108,194,154,.18);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.card{padding:16px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .e{display:block;font-size:1.4rem;margin-bottom:6px}
+.card p{font-size:.84rem;margin-top:4px}
+details{margin-top:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 46px 16px 16px;font-weight:700;font-size:.94rem;position:relative;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--green-deep);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 16px 16px;font-size:.88rem}
+.final{text-align:center}
+footer{padding:22px;text-align:center;font-size:.8rem;color:var(--muted)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 14px calc(10px + var(--safe-b));z-index:40;border-radius:22px 22px 0 0}
+.bar .btn{min-height:50px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+/* MODAL */
+.ov{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(14,58,41,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ov.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:480px;max-height:94vh;max-height:94dvh;overflow-y:auto;background:rgba(255,255,255,.88);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + var(--safe-b));border:1px solid var(--edge);animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(108,194,154,.2);color:var(--ink);font-size:1.3rem;cursor:pointer;line-height:1}
+.sheet h2{font-size:1.3rem;margin-bottom:4px}
+.saved{font-size:.78rem;color:var(--green-deep);font-weight:600;margin-top:6px;min-height:1.2em}
+label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.9);min-height:50px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(108,194,154,.3)}
+.hint{font-size:.76rem;color:var(--muted);margin-top:4px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:.9rem;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.8);cursor:pointer;min-height:46px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.err{color:#b3261e;font-size:.84rem;font-weight:600;margin-top:12px;display:none}
+.err.on{display:block}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.consent{font-size:.76rem;color:var(--muted);margin:14px 0 14px}
+.res{text-align:center}
+.res .vcw{margin-top:18px}
+.res .vc{text-align:left}
+.res .acts{display:grid;gap:10px;margin-top:18px}
+@media (min-width:520px){.ov{align-items:center}.sheet{border-radius:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 40 40">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9e3c6"/><stop offset="1" stop-color="#1f7a56"/></linearGradient></defs>
+      <rect width="40" height="40" rx="12" fill="url(#lg)"/>
+      <path d="M11.5 11.5 20 22l8.5-10.5M20 22v8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 31.5c6-3 18-3 24 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+      <circle cx="31.5" cy="9.5" r="2.2" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+<div class="blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><i class="blob b5"></i></div>
+
+<header class="top glass">
+  <a class="brand" href="#atas" aria-label="Yanoshi Cargo"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span><b>Yanoshi</b> <span class="c">Cargo</span></span></a>
+  <button class="pill" data-claim>Voucher ¥1.000</button>
+</header>
+
+<section class="hero" id="atas">
+  <span class="chip glass"><i class="dot"></i>Kargo Jepang → Indonesia untuk WNI</span>
+  <h1>Pulang ke Indonesia, barangmu menyusul dengan tenang.</h1>
+  <p class="lead">Kami bantu WNI di Jepang mengirim barang ke rumah di Indonesia. Kamu cukup bawa diri dan oleh-oleh kecil, sisanya urusan kami.</p>
+
+  <div class="vcw" id="tilt" role="img" aria-label="Voucher 1000 yen Yanoshi Cargo">
+    <div class="vc">
+      <div class="vc-top">
+        <div class="vc-brand"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span>Yanoshi <em>Cargo</em></span></div>
+        <div class="vc-amt">¥1.000<small>OFF</small></div>
+        <div class="vc-sub">Voucher potongan untuk pengiriman pertamamu</div>
+      </div>
+      <div class="vc-tear"></div>
+      <div class="vc-stub">
+        <div class="vc-code"><span>Kode voucher</span><strong>YNC-••••-••••</strong><div class="vc-name">Muncul setelah kamu klaim</div></div>
+        <div class="qr">QR muncul setelah klaim</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button>
+    <p class="note">Gratis. Isi data singkat, kodenya langsung muncul.</p>
+  </div>
+  <div class="trust"><span class="glass">Layanan berbahasa Indonesia</span><span class="glass">Paket bisa dilacak</span></div>
+</section>
+
+<section id="masalah" class="rv">
+  <h2>Pulang itu seharusnya melegakan, bukan melelahkan.</h2>
+  <p>Menjelang pulang, barang menumpuk dan waktu menipis. Ketuk tiap masalah untuk melihat jalan keluarnya:</p>
+  <div class="picks">
+    <button class="pick glass" aria-expanded="false"><span class="row"><span class="ic" aria-hidden="true">🧳</span><span><h3>Bagasi penuh dan mahal</h3><p>Kelebihan berat di bandara bisa mahal.</p></span><span class="chev">Lihat solusi</span></span><span class="fix"><span><p>Kirim barang besar lewat kargo, bawa hanya yang penting di kabin dan bagasi.</p></span></span></button>
+    <button class="pick glass" aria-expanded="false"><span class="row"><span class="ic" aria-hidden="true">📦</span><span><h3>Bingung cara packing</h3><p>Pecah belah dan elektronik butuh perlakuan khusus.</p></span><span class="chev">Lihat solusi</span></span><span class="fix"><span><p>Tim kami mengemas sesuai jenis barang, kamu tidak perlu beli dus dan bubble wrap.</p></span></span></button>
+    <button class="pick glass" aria-expanded="false"><span class="row"><span class="ic" aria-hidden="true">⏳</span><span><h3>Waktu habis untuk urusan kirim</h3><p>Bandingkan harga, urus dokumen, antar paket.</p></span><span class="chev">Lihat solusi</span></span><span class="fix"><span><p>Cukup isi satu form. Kami bantu hitung biaya dan atur penjemputan.</p></span></span></button>
+  </div>
+  <div class="cta-wrap"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button><p class="note">Pakai untuk meringankan biaya kirim pertamamu.</p></div>
+</section>
+
+<div class="bridge glass rv">
+  <div class="ln" aria-hidden="true"></div>
+  <q>Bagaimana kalau semua beban itu tidak perlu kamu bawa sendiri?</q>
+  <p>Ada cara yang lebih ringan, dan sudah dipakai banyak WNI sebelum kamu.</p>
+</div>
+
+<section id="solusi" class="rv">
+  <h2>Kenalan dengan Yanoshi Cargo.</h2>
+  <p>Kami jemput, kemas, kirim, lalu antar sampai rumahmu. Gulir untuk melihat alurnya:</p>
+  <ol class="steps" id="steps">
+    <div class="rail" aria-hidden="true"><b id="fill"></b></div>
+    <li><span class="n">1</span><h3>Klaim voucher dan ceritakan barangmu</h3><p>Isi form singkat. Kami hubungi lewat WhatsApp dan hitung estimasi biaya.</p></li>
+    <li><span class="n">2</span><h3>Barang dijemput dan dikemas</h3><p>Dikemas aman sesuai jenisnya.</p></li>
+    <li><span class="n">3</span><h3>Dikirim dan bisa dipantau</h3><p>Kamu mendapat update posisi paket sampai Indonesia.</p></li>
+    <li><span class="n">4</span><h3>Sampai di rumah</h3><p>Diantar ke alamatmu atau keluargamu.</p></li>
+  </ol>
+  <div class="cta-wrap"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button><p class="note">Estimasi biaya gratis.</p></div>
+</section>
+
+<section id="barang" class="rv">
+  <div class="builder glass">
+    <h2>Barang apa yang mau kamu kirim?</h2>
+    <p>Pilih yang sesuai. Pilihanmu otomatis terisi di form klaim voucher.</p>
+    <div class="tags" id="tags">
+      <button class="tag" aria-pressed="false">Pakaian</button><button class="tag" aria-pressed="false">Buku</button><button class="tag" aria-pressed="false">Elektronik</button><button class="tag" aria-pressed="false">Perabot dapur</button><button class="tag" aria-pressed="false">Sepeda</button><button class="tag" aria-pressed="false">Barang pecah belah</button><button class="tag" aria-pressed="false">Oleh-oleh</button>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">Belum ada barang dipilih. Kamu juga bisa mengetiknya langsung di form.</div>
+    <div class="cta-wrap"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button></div>
+  </div>
+</section>
+
+<section id="keunggulan" class="rv">
+  <h2>Kenapa tenang menitipkan ke kami.</h2>
+  <div class="grid">
+    <div class="card glass"><span class="e" aria-hidden="true">🗣️</span><h3>Bahasa Indonesia</h3><p>Tanya apa saja tanpa kendala bahasa.</p></div>
+    <div class="card glass"><span class="e" aria-hidden="true">🛡️</span><h3>Packing aman</h3><p>Dikemas sesuai jenis barang.</p></div>
+    <div class="card glass"><span class="e" aria-hidden="true">📍</span><h3>Bisa dilacak</h3><p>Pantau dari Jepang sampai tujuan.</p></div>
+    <div class="card glass"><span class="e" aria-hidden="true">💴</span><h3>Biaya jelas</h3><p>Estimasi di awal, tanpa kejutan.</p></div>
+  </div>
+  <div class="cta-wrap"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button><p class="note">Voucher berlaku untuk pelanggan baru.</p></div>
+</section>
+
+<section id="faq" class="rv">
+  <h2>Pertanyaan yang sering muncul.</h2>
+  <details class="glass"><summary>Barang apa saja yang bisa dikirim?</summary><p>Pakaian, buku, perabot kecil, dan barang pribadi lainnya. Beberapa barang dibatasi bea cukai, kami cek bersama setelah kamu klaim voucher.</p></details>
+  <details class="glass"><summary>Berapa lama pengiriman sampai?</summary><p>Tergantung metode dan volume. Estimasi waktu kami sampaikan sebelum kamu memutuskan.</p></details>
+  <details class="glass"><summary>Bagaimana cara memakai voucher 1000 yen?</summary><p>Klaim di halaman ini, lalu tunjukkan QR atau kodenya ke admin saat pengiriman pertamamu.</p></details>
+  <details class="glass"><summary>Apakah wajib kirim setelah ambil voucher?</summary><p>Tidak. Kamu boleh konsultasi dulu dan memutuskan nanti.</p></details>
+  <details class="glass"><summary>Bagaimana data saya digunakan?</summary><p>Hanya untuk memverifikasi voucher dan menghubungi kamu soal pengiriman.</p></details>
+</section>
+
+<section class="final rv">
+  <h2>Pulang dengan ringan, mulai dari satu form.</h2>
+  <p>Voucher sudah menunggu. Ambil sekarang, pakai saat kamu siap mengirim.</p>
+  <div class="cta-wrap"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button><p class="note">Kode dan QR langsung muncul setelah submit.</p></div>
+</section>
+
+<footer>© 2026 Yanoshi Cargo · Kargo Jepang–Indonesia<br>S&amp;K voucher berlaku.</footer>
+</div>
+
+<div class="bar glass"><button class="btn" data-claim>Ambil voucher 1000 yen sekarang</button></div>
+
+<!-- POPUP -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <div class="sheet" id="sheet">
+    <!-- form -->
+    <div id="vForm">
+      <div class="sheet-h">
+        <div><h2 id="ttl">Ambil voucher ¥1.000</h2><p style="font-size:.88rem">Isi data singkat. Kode dan QR langsung muncul.</p></div>
+        <button class="x" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <div class="saved" id="saved" aria-live="polite"></div>
+      <form id="f" novalidate autocomplete="on">
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama lengkap" maxlength="80" required>
+        <label for="wa">Nomor WhatsApp aktif</label>
+        <input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxx atau +81 90xxxx" maxlength="20" required>
+        <div class="hint">Nomor Indonesia atau Jepang. Kami hubungi lewat nomor ini.</div>
+        <label>Sosial media</label>
+        <div class="seg" id="seg"><button type="button" data-p="Instagram" aria-pressed="true">Instagram</button><button type="button" data-p="TikTok" aria-pressed="false">TikTok</button></div>
+        <input id="handle" name="handle" type="text" autocomplete="off" autocapitalize="none" placeholder="@username" maxlength="60" style="margin-top:8px" required aria-label="Username sosial media">
+        <label for="barang">Barang yang mau dikirim</label>
+        <textarea id="barang" name="barang" placeholder="Contoh: 2 koper pakaian, rice cooker, buku" maxlength="500" required></textarea>
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="err" id="err" role="alert"></div>
+        <p class="consent">Dengan submit, kamu setuju datamu dipakai untuk verifikasi voucher dan menghubungi kamu soal pengiriman.</p>
+        <button class="btn" type="submit" id="sub">Submit dan tampilkan voucher</button>
+      </form>
+    </div>
+    <!-- hasil -->
+    <div id="vRes" class="res" hidden>
+      <div class="sheet-h"><div style="text-align:left"><h2>Voucher kamu siap</h2><p style="font-size:.88rem">Tunjukkan QR atau kode ini ke admin saat pengiriman pertama.</p></div><button class="x" type="button" data-close aria-label="Tutup">×</button></div>
+      <div class="vcw"><div class="vc" style="--cut:60%">
+        <div class="vc-top">
+          <div class="vc-brand"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span>Yanoshi <em>Cargo</em></span></div>
+          <div class="vc-amt">¥1.000<small>OFF</small></div>
+          <div class="vc-sub">Voucher potongan pengiriman pertama</div>
+        </div>
+        <div class="vc-tear"></div>
+        <div class="vc-stub">
+          <div class="vc-code"><span>Kode voucher</span><strong id="rCode"></strong><div class="vc-name" id="rName"></div></div>
+          <div class="qr" id="rQr"></div>
+        </div>
+      </div></div>
+      <div class="acts">
+        <button class="btn" type="button" id="copy">Salin kode</button>
+        <p class="note" style="margin:0">Screenshot layar ini agar voucher mudah ditemukan lagi.</p>
+        <button class="btn ghost" type="button" data-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ====== KONFIGURASI ======
+   Tempel URL Web App Apps Script (berakhiran /exec). Kosong = mode demo (kode dibuat lokal, tidak masuk spreadsheet). */
+var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBisYEcBH6zxe-GUPWi1RM2zBQZFg-r-XWc9zRO02d1SHmlSapjbCU3kMrgLGdAgTdig/exec";
+
+var DRAFT_KEY="yanoshi_draft_v1", VOUCHER_KEY="yanoshi_voucher_v1";
+var $=function(id){return document.getElementById(id)};
+var ov=$("ov"), f=$("f"), items=[], platform="Instagram", lastFocus=null;
+
+/* ---------- storage aman ---------- */
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- draft otomatis ---------- */
+var saveT;
+function collect(){return{nama:$("nama").value,wa:$("wa").value,platform:platform,handle:$("handle").value,barang:$("barang").value}}
+function saveDraft(now){
+  clearTimeout(saveT);
+  var go=function(){
+    var d=collect(); var empty=!d.nama&&!d.wa&&!d.handle&&!d.barang;
+    if(empty){lsDel(DRAFT_KEY);$("saved").textContent="";return}
+    if(lsSet(DRAFT_KEY,d)) $("saved").textContent="✓ Draf tersimpan otomatis di perangkat ini";
+  };
+  now?go():saveT=setTimeout(go,250);
+}
+function setPlatform(p){
+  platform=p;
+  document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===p?"true":"false")});
+}
+function restoreDraft(){
+  var d=lsGet(DRAFT_KEY); if(!d) return false;
+  $("nama").value=d.nama||"";$("wa").value=d.wa||"";$("handle").value=d.handle||"";$("barang").value=d.barang||"";
+  setPlatform(d.platform||"Instagram");
+  $("saved").textContent="✓ Datamu sebelumnya dipulihkan. Lanjutkan dan submit.";
+  return true;
+}
+["nama","wa","handle","barang"].forEach(function(id){$(id).addEventListener("input",function(){saveDraft(false)})});
+document.querySelectorAll("#seg button").forEach(function(b){b.addEventListener("click",function(){setPlatform(b.dataset.p);saveDraft(true)})});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&ov.classList.contains("open"))saveDraft(true)});
+window.addEventListener("pagehide",function(){if(ov.classList.contains("open"))saveDraft(true)});
+
+/* ---------- buka/tutup popup ---------- */
+function openModal(){
+  lastFocus=document.activeElement;
+  var v=lsGet(VOUCHER_KEY);
+  if(v){showResult(v)}
+  else{
+    $("vRes").hidden=true;$("vForm").hidden=false;
+    var had=restoreDraft();
+    if(!had&&items.length&&!$("barang").value){$("barang").value=items.join(", ")}
+    if(had&&items.length&&!$("barang").value){$("barang").value=items.join(", ")}
+  }
+  ov.classList.add("open");document.body.classList.add("lock");
+  setTimeout(function(){var t=$("vForm").hidden?document.querySelector("#vRes .x"):$("nama");if(t)t.focus()},60);
+}
+function closeModal(){
+  if(!$("vForm").hidden)saveDraft(true);
+  ov.classList.remove("open");document.body.classList.remove("lock");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.querySelectorAll("[data-claim]").forEach(function(b){b.addEventListener("click",openModal)});
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",closeModal)});
+ov.addEventListener("click",function(e){if(e.target===ov)closeModal()});
+document.addEventListener("keydown",function(e){
+  if(!ov.classList.contains("open"))return;
+  if(e.key==="Escape")closeModal();
+  if(e.key==="Tab"){
+    var els=[].filter.call($("sheet").querySelectorAll("button,input,textarea,a[href]"),function(x){return !x.disabled&&x.offsetParent!==null&&x.tabIndex>=0});
+    if(!els.length)return;var a=els[0],z=els[els.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* ---------- validasi & normalisasi ---------- */
+function normWA(raw){
+  var d=String(raw).replace(/[^\d]/g,"");
+  if(/^08/.test(d))d="62"+d.slice(1);
+  else if(/^0/.test(d))d="81"+d.slice(1);   // 090/080/070 = nomor Jepang
+  else if(/^8/.test(d))d="62"+d;
+  return d;
+}
+function fail(m,el){var e=$("err");e.textContent=m;e.classList.add("on");if(el)el.focus();return false}
+
+/* ---------- kode & QR ---------- */
+function localCode(){
+  var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(8),c="YNC-";
+  (window.crypto||window.msCrypto).getRandomValues(b);
+  for(var i=0;i<8;i++){c+=A[b[i]%A.length];if(i===3)c+="-"}
+  return c;
+}
+function qrSvg(text){
+  try{var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag(4,0)}catch(e){return null}
+}
+function showResult(v){
+  $("vForm").hidden=true;$("vRes").hidden=false;
+  $("rCode").textContent=v.code;
+  $("rName").textContent="Atas nama "+v.nama;
+  var payload=WEB_APP_URL?WEB_APP_URL+"?code="+encodeURIComponent(v.code):v.code;
+  var svg=qrSvg(payload);
+  $("rQr").innerHTML=svg||"Tunjukkan kode";
+}
+$("copy").addEventListener("click",function(){
+  var t=$("rCode").textContent,b=this;
+  var done=function(){b.textContent="Kode tersalin ✓";setTimeout(function(){b.textContent="Salin kode"},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done();
+});
+
+/* ---------- submit ---------- */
+f.addEventListener("submit",function(e){
+  e.preventDefault();$("err").classList.remove("on");
+  if($("hp").value)return;
+  var nama=$("nama").value.trim(),wa=normWA($("wa").value),h=$("handle").value.trim(),barang=$("barang").value.trim();
+  if(nama.length<2)return fail("Isi nama kamu.",$("nama"));
+  if(wa.length<10||wa.length>15)return fail("Nomor WhatsApp belum benar. Contoh: 0812xxxxxxx atau +81 90xxxxxxxx.",$("wa"));
+  if(h.replace("@","").length<2)return fail("Isi username "+platform+" kamu.",$("handle"));
+  if(barang.length<3)return fail("Tulis barang yang mau dikirim.",$("barang"));
+  var payload={nama:nama,wa:wa,sosmed:platform+": "+(h[0]==="@"?h:"@"+h),barang:barang,hp:""};
+  var btn=$("sub");btn.disabled=true;btn.textContent="Menyimpan…";
+  saveDraft(true);
+
+  var finish=function(code,existing){
+    lsSet(VOUCHER_KEY,{code:code,nama:nama});
+    lsDel(DRAFT_KEY);f.reset();setPlatform("Instagram");$("saved").textContent="";
+    btn.disabled=false;btn.textContent="Submit dan tampilkan voucher";
+    showResult({code:code,nama:nama});
+  };
+  if(!WEB_APP_URL){setTimeout(function(){finish(localCode())},500);return}   // mode demo
+
+  var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    clearTimeout(to);
+    if(j&&j.ok&&j.code)finish(j.code,j.existing);
+    else{btn.disabled=false;btn.textContent="Submit dan tampilkan voucher";fail((j&&j.error)||"Data belum bisa disimpan. Coba lagi.")}
+  })
+  .catch(function(){
+    clearTimeout(to);btn.disabled=false;btn.textContent="Submit dan tampilkan voucher";
+    fail("Koneksi bermasalah. Datamu aman tersimpan di perangkat, tekan submit lagi saat sinyal membaik.");
+  });
+});
+
+/* ---------- builder barang ---------- */
+var summary=$("summary");
+document.querySelectorAll(".tag").forEach(function(t){
+  t.addEventListener("click",function(){
+    var on=t.getAttribute("aria-pressed")==="true",n=t.textContent;
+    t.setAttribute("aria-pressed",on?"false":"true");
+    items=on?items.filter(function(x){return x!==n}):items.concat(n);
+    summary.textContent=items.length?"Dipilih: "+items.join(", ")+". Otomatis terisi di form klaim.":"Belum ada barang dipilih. Kamu juga bisa mengetiknya langsung di form.";
+  });
+});
+
+/* ---------- interaksi lain ---------- */
+document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true")})});
+var rv=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  rv.forEach(function(el){io.observe(el)});
+}else rv.forEach(function(el){el.classList.add("in")});
+var stepsEl=$("steps"),fill=$("fill"),lis=stepsEl.querySelectorAll("li");
+function prog(){var r=stepsEl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.65-r.top)/r.height));fill.style.height=p*100+"%";lis.forEach(function(li,i){li.classList.toggle("on",p>=i/(lis.length-1)-.02)})}
+addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog();
+var tilt=$("tilt");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  tilt.addEventListener("pointermove",function(e){var r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform="perspective(700px) rotateX("+(-y*9)+"deg) rotateY("+(x*11)+"deg)"});
+  ["pointerleave","pointerup"].forEach(function(ev){tilt.addEventListener(ev,function(){tilt.style.transform=""})});
+}
+</script>
+</body>
+</html>
